@@ -1,1 +1,1 @@
-# animated-landingPage-01
+animated landing page just using basic html and css
