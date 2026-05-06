@@ -1,0 +1,339 @@
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root{
+    --primary-color : #ffffff;
+    --secondary-color : #F3E4C9;
+    --text-color : #333333;
+
+    --space-sm : 8px;
+    --space-md : 16px;
+    --space-lg : 32px;
+
+    --font-main : 'inter', sans-serif;
+
+    --radius-sm : 8px;
+
+    --boxShadow-black : 0 4px 16px rgba(255,255,255,0.15);
+
+    --transition : all 0.3s ease;
+
+}
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) var(--space-lg);
+    min-height: 80px;
+}
+
+.nav-links{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: var(--space-md);
+}
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+}
+.menu-toggle .mdi {
+    font-size: 28px;
+}
+
+@media (max-width : 768px){
+    .header{
+        height: auto;
+        padding: var(--space-md);
+        gap: 10px;
+    }
+    .menu-toggle{
+        display: block;
+    }
+    .nav-links{
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .header-btns{
+        display: none;
+    }
+    .header-btns.active{
+        display: flex;
+        justify-content: center;
+    }
+    .nav-links.active{
+        display: flex;
+        justify-content: center;
+    }
+    
+}
+
+
+.logo{
+    font-size: 1.1rem;
+    font-family: var(--font-main);
+    font-weight: 500;
+}
+
+
+
+li a{
+    color: var(--text-color);
+    text-decoration: none;
+    font-family: var(--font-main);
+    font-weight: 500;
+}
+
+.header-btns{
+    padding: var(--space-sm) var(--space-md);
+    
+}
+.search-btn,.cart-btn{
+    font-size: 20px;
+    padding: var(--space-sm);
+    border: none;
+    background: none;
+}
+
+/* header */
+
+.hero{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: var(--space-md) var(--space-lg);
+    min-height: calc(100vh - 80px);
+}
+
+
+@media (max-width : 768px){
+    .hero{
+        flex-direction: column;
+    }
+    
+}
+
+.leftside{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.left__card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding: var(--space-md);
+    
+}
+
+.location{
+    display: flex;
+    gap: 10px;
+    background-color: var(--secondary-color);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+}
+
+.left__card h1{
+    font-size: 4rem;
+    font-family: var(--font-main);
+    opacity: 0;
+    animation: show 0.75s ease-in-out forwards ;
+}
+
+.bookNow-btn{
+    padding: var(--space-sm) var(--space-lg);
+    background-color: #333333;
+    color: var(--primary-color);
+    border: none;
+    border-radius: var(--radius-sm);
+
+    opacity: 0;
+    animation: show 0.75s ease-in-out forwards ;
+    animation-delay: 0.2s;
+}
+.location{
+    opacity: 0;
+    animation: show 0.75s ease-in-out forwards ;
+    animation-delay: 0.4s;
+}
+
+
+@media (max-width : 768px) {
+      .hero{
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .left__card{
+        align-items: center;
+        text-align: center;
+    }
+    .left__card h1{
+        font-size: 2.5rem;
+    }
+    .bookNow-btn{
+        padding: var(--space-sm);
+    }
+    .location{
+        padding: var(--space-sm);
+    }
+}
+
+
+.rightside{
+    position: relative;
+    min-height: 700px;
+}
+
+.rightside,.leftside{
+    flex: 1 ;
+}
+
+.backgroundCard{
+    position: absolute;
+    top: 40px;
+
+    background-color: var(--secondary-color);
+    width: 800px;
+    height: 600px;
+
+    border-radius: var(--radius-sm);
+    opacity: 0;
+    animation: show 0.8s ease forwards;
+    animation-delay: 0.4s;
+}
+
+
+
+.main-image{
+    position: absolute;
+    top: 40px;
+    left: -70px;
+
+    height: 420px;
+    width: 320px;
+
+    background-image: url(/animated-landingPage-01/image/pexels-setengah-lima-sore-1061582751-35732809.jpg);
+    background-position: center;
+    background-size: cover;
+    border-radius: var(--radius-sm);
+    z-index: 2;
+
+    opacity: 0;
+    animation: show 0.8s ease forwards;
+    animation-delay: 1.2s;
+}
+
+.small-image{
+    position: absolute;
+    left: 120px;
+    bottom: -60px;
+
+    height: 250px;
+    width: 350px;
+    border-radius: var(--radius-sm);
+
+    background-image: url(/animated-landingPage-01/image/pexels-thirdman-5052147.jpg);
+    background-position: center;
+    background-size: cover;
+    z-index: 3;
+
+    opacity: 0;
+    animation: show 0.8s ease forwards;
+    animation-delay: 1.6s;
+}
+
+.text-content{
+    position: absolute;
+    right: 220px;
+    top: 160px;
+
+    font-family: var(--font-main);
+
+    max-width: 300px;
+    z-index: 4;
+
+    opacity: 0;
+    animation: show 0.8s ease forwards;
+    animation-delay: 0.8s;
+}
+
+.text-content p{
+    font-size: 1.1rem;
+    line-height: 1.5;
+    padding: 0 var(--space-md);
+}
+.highlights-1{
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.highlights-2{
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+
+@media (max-width: 768px){
+    .main-image,
+    .small-image,
+    .text-content{
+        position: static;
+    }
+    .rightside{
+            width: 100%;
+            min-height: auto;
+        }
+
+        .backgroundCard{
+            width: 100%;
+            height: auto;
+
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+
+            padding: 40px 20px;
+        }
+        .main-image{
+            width: 70%;
+            height: 300px;
+        }
+
+        .small-image{
+            width: 60%;
+            height: 180px;
+        }
+        .text-content{
+            max-width: 90%;
+            text-align: center;
+        }
+    }
+
+
+@keyframes show{
+    from{
+        opacity: 0;
+        transform: translateY(40px)
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
